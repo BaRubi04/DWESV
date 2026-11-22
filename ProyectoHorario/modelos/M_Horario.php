@@ -4,23 +4,29 @@
     class M_Horario extends Conexion{
         
         public function listadoAsignaturasCurso(){
-            $consulta = "select * from asignaturas inner join `asignaturas-cursos` on asignaturas.idAsignatura = `asignaturas-cursos`.idAsignatura where idCurso = '".$_GET["curso"]."'";
-            return $this->conexion->query($consulta);
+            $consulta = "select * from asignaturas inner join `asignaturas-cursos` on asignaturas.idAsignatura = `asignaturas-cursos`.idAsignatura where idCurso = :curso";
+            $resultado = $this->conexion->prepare($consulta);
+            $resultado->execute(['curso' => $_GET["curso"]]);
+            return $resultado->fetchAll(PDO::FETCH_ASSOC);
         }
 
         public function datosHorario(){
-            $consulta = "select dia,hora,nombre,color from asignaturas inner join horario on asignaturas.idAsignatura = horario.idAsignatura where idCurso = '".$_GET["curso"]."'";
-            return $this->conexion->query($consulta);
+            $consulta = "select dia,hora,nombre,color from asignaturas inner join horario on asignaturas.idAsignatura = horario.idAsignatura where idCurso = :curso";
+            $resultado = $this->conexion->prepare($consulta);
+            $resultado->execute(['curso' => $_GET["curso"]]);
+            return $resultado->fetchAll(PDO::FETCH_ASSOC);
         }
 
         public function borrarHorario(){
-            $consulta = "delete from horario where idCurso = '".$_GET["curso"]."'";
-            $this->conexion->query($consulta);
+            $consulta = "delete from horario where idCurso = :curso";
+            $resultado = $this->conexion->prepare($consulta);
+            $resultado->execute(['curso' => $_GET["curso"]]);
         }
 
         public function modificarHora(){
-            $consulta = "update horario set idAsignatura = '".$_GET["asignatura"]."', idProfesor = '".$_GET["profesor"]."' where idCurso = '".$_GET["curso"]."' and dia = '".$_GET["dia"]."' hora = '".$_GET["hora"]."'";
-            $this->conexion->query($consulta);
+            $consulta = "update horario set idAsignatura = :asignatura, idProfesor = :profesor where idCurso = :curso and dia = :dia hora = :hora";
+            $resultado = $this->conexion->prepare($consulta);
+            $resultado->execute(['asignatura' => $_GET["asignatura"]],['profesor' => $_GET["profesor"]],['curso' => $_GET["curso"]],['dia' => $_GET["dia"]],['hora' => $_GET["hora"]]);
         }
 
         public function anadirDia(){
@@ -44,79 +50,21 @@
             }
             
             try {
-                $this->conexion->query("START TRANSACTION");
+                $this->conexion->beginTransaction();
                 //Antes de hacer el insert, busca el profesor correspondiente a la asignatura
-                /*
-                    Curso se saca del GET porque procede del formulario de selección de curso (v_seleccion_curso.php),
-                    formulario donde mando iteradorDias = 0 (Lunes). En la resolución del alta (p_resolucion_alta_horario.php),
-                    dicho valor es retornado al proceso de alta por URL, así que debe ser GET. Debido a eso,
-                    no puedo mandarlo como POST en la selección de curso, por lo que el curso es 
-                    mandado también como GET junto al iterador de dias. 
+                for($hora = 1; $hora < 8; $hora++){
+                    $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = :asignaturaHora".$hora;
+                    $resultadoFilaAsignatura = $this->conexion->prepare($busquedaProfesor);
+                    $resultadoFilaAsignatura->execute(["asignaturaHora".$hora => $_POST["asignaturaHora".$hora]]);
+                    $filaAsignatura = $resultadoFilaAsignatura->fetch(PDO::FETCH_ASSOC);
 
-                    No lo pongo en un bucle porque el nombre de los select de las horas es distinto en cada uno, y tendría
-                    que cambiarlo en cada iteración, sería mucha molestia.
-                    (Idea: poner los nombres de los select en un array)
-                */
-                //hora 1
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora1"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);//fila con el profesor
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();//saca la fila a un array
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 1, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora1"].");";
-                $this->conexion->query($consulta);
-
-                //hora 2
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora2"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 2, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora2"].");";
-                $this->conexion->query($consulta);
-
-                //hora 3
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora3"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 3, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora3"].");";
-                $this->conexion->query($consulta);
-
-                //hora 4
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora4"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 4, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora4"].");";
-                $this->conexion->query($consulta);
-
-                //hora 5
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora5"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 5, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora5"].");";
-                $this->conexion->query($consulta);
-
-                //hora 6
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora6"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 6, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora6"].");";
-                $this->conexion->query($consulta);
-
-                //hora 7
-                $busquedaProfesor = "SELECT * FROM asignaturas where idAsignatura = ".$_POST["asignaturaHora7"].";";
-                $resultadoFilaAsignatura = $this->conexion->query($busquedaProfesor);
-                $filaAsignatura = $resultadoFilaAsignatura->fetch_array();
-
-                $consulta = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', 7, ".$_GET["curso"]." , ".$filaAsignatura["idProfesor"].", ".$_POST["asignaturaHora7"].");";
-                $this->conexion->query($consulta);
-
-
-                $this->conexion->query("COMMIT");           
-            } catch (Exception $e) {
-                $this->conexion->query("ROLLBACK");
+                    $insercion = "INSERT INTO horario (dia, hora, idCurso, idProfesor, idAsignatura) VALUES ('$dia', $hora, :curso, :profesor, :asignaturaHora".$hora.");";
+                    $resultadoInsercion = $this->conexion->prepare($insercion);
+                    $resultadoInsercion->execute(["curso" => $_GET["curso"], "profesor" => $filaAsignatura["idProfesor"], "asignaturaHora".$hora => $_POST["asignaturaHora".$hora]]);
+                }            
+                $this->conexion->commit();           
+            } catch (Throwable $e) {
+                $this->conexion->rollBack();
                 throw $e;
             }
         }
