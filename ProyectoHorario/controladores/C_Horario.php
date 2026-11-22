@@ -44,9 +44,9 @@
             $this->vista = VISTA_VISUALIZAR_HORARIO;
             $resultado = $this->modeloCurso->nombreCurso();
             $this->nombreCursoSeleccionado = $resultado["nombre"];
-            $resultado = $this->modeloHorario->datosHorario();
+            $filas = $this->modeloHorario->datosHorario();
             $horario = [];
-            while($fila = $resultado->fetch_assoc()){
+            foreach($filas as $fila){
                 $horario[$fila["dia"]][$fila["hora"]] = [
                     "nombre" => $fila["nombre"],// $horario['L'][1]["nombre"] = 'PRO' (por ejemplo)
                     "color"  => $fila["color"]// $horario['L'][1]["color"] = '#ff0000' (por ejemplo)
