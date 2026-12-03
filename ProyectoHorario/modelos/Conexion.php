@@ -3,7 +3,11 @@
     class Conexion{
         protected $conexion;
         function __construct(){
-            $this->conexion = new PDO(SERVBD,USUARIO,CONTRASEÑA);
+            $opciones = [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ];
+            $this->conexion = new PDO(SERVBD,USUARIO,CONTRASEÑA,$opciones);
         }
     }
 ?>

@@ -10,7 +10,6 @@
         }
 
         public function anadirAsignatura() {
-            $consulta = "select * from profesores where nombre = '".$_POST["profesor"]."'";
             $consulta = "select * from profesores where nombre = :profesor";
             $resultado = $this->conexion->prepare($consulta);
             try{

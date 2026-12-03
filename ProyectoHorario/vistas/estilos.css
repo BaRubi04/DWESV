@@ -20,6 +20,8 @@ body{
     background-repeat: no-repeat;
 }
 nav{
+    display:flex;
+    justify-content: space-evenly;
     border-radius: 10px;
     width: 25%;
     padding: 1em 3%;
@@ -30,15 +32,7 @@ nav,form{
     background-image: linear-gradient(225deg, rgb(185, 208, 245), rgb(161, 182, 215));
     box-shadow: -5px 5px 10px rgb(91, 103, 121);
 }
-nav a:first-child{
-    float:left;
-}
-nav a:nth-child(2){
-    clear:both;
-}
-nav a:nth-child(3){
-    float:right;
-}
+
 a{
     text-decoration: none;
     color:black;
@@ -75,7 +69,7 @@ form{
     padding: 2% 2% 1% 2%;
 }
 input[type="submit"]{
-    margin: 0 0 1em 30%;
+    margin: 1em 0 1em 30%;
     padding: 1%;
     font-weight: bolder;
     font-style: italic;
@@ -96,7 +90,7 @@ select,.labelsAlta{
 }
 .cajaMolona{
     border-left: 4px solid cyan;
-    padding: 0.25em 2%;
+    padding: 0.5em 2%;
     border-radius: 10px;
     margin: 0 auto;
     width: 22.5%;
@@ -173,12 +167,11 @@ select,.labelsAlta{
     padding: 1% 0;
     display:inline-block;
 }
+
 .parrafoListadoAsignaturas{
-    margin-left: 10%;
-    width: 50%;
-    display:inline-block;
-    clear:both;
+    width: 100%;
 }
+
 #botonDestruirSesion{
     margin: 2% auto;
     width: 15%;
@@ -198,4 +191,32 @@ select,.labelsAlta{
     color: white;
     background-color: rgb(212, 17, 17);
     box-shadow: rgb(79, 5, 5) -3px 3px 5px;
+}
+
+.cajitaFlex{
+    height: 5em;
+    padding: 1em;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+.cajitaFlex .botonMolon{
+    margin: 0;
+    height:1.5em;
+    display:inline-block;
+}
+
+.divsLargos{
+    display:flex;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 1.5em;
+}
+.divsLargos .labelsFlotantes{
+    margin: 0;
+}
+
+.textoAdvertencia{
+    color: red;
+    
 }

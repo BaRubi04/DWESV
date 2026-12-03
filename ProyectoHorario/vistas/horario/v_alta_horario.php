@@ -9,6 +9,7 @@
 <body>
     <nav>
         <a>Asignaturas</a>
+        <a>Profesores</a>
         <a>Usuarios</a>
         <a>Horario</a>
     </nav>

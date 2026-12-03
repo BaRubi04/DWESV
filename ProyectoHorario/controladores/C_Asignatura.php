@@ -9,6 +9,7 @@
         }
 
         public function listarAsignaturas() {
+            session_start();
             $this->vista = VISTA_LISTADO_ASIGNATURAS;
             return $this->modelo->listarAsignaturas();
         }
@@ -21,6 +22,7 @@
         }
 
         public function formularioAlta(){
+            session_start();
             $this->vista = VISTA_FORMULARIO_ALTA_ASIGNATURAS;
         }
         public function anadirAsignatura() {
@@ -28,10 +30,12 @@
             header('Location: '.PROCESO_RESULTADO_ANADIR_ASIGNATURAS.$resultado);
         }
         public function resultadoAnadirAsignatura(){
+            session_start();
             $this->vista = VISTA_RESULTADO_ANADIR_ASIGNATURAS;
         }
         
         public function formularioModificar(){
+            session_start();
             $this->vista = VISTA_FORMULARIO_MODIFICAR_ASIGNATURAS;
             return $this->modelo->consultaNombreColor();
         }
@@ -40,10 +44,12 @@
             header('Location: '.PROCESO_RESULTADO_MODIFICAR_ASIGNATURAS.$resultado);
         }
         public function resultadoModificarAsignatura(){
+            session_start();
             $this->vista = VISTA_RESULTADO_MODIFICAR_ASIGNATURAS;
         }
 
         public function preguntarBorrar(){
+            session_start();
             $this->vista = VISTA_PREGUNTAR_BORRADO_ASIGNATURAS;
         }
         public function borrarAsignatura(){
@@ -51,6 +57,7 @@
             header('Location: '.PROCESO_RESULTADO_BORRAR_ASIGNATURAS.$resultado);
         }
         public function resultadoBorrarAsignatura(){
+            session_start();
             $this->vista = VISTA_RESULTADO_BORRAR_ASIGNATURAS;
         }
     }
